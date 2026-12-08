@@ -1,9 +1,27 @@
-.env
-.venv/
-venv/
+
+# Python
 __pycache__/
 *.py[cod]
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Secrets and environment variables
+.env
+.env.*
+!.env.example
 .streamlit/secrets.toml
+
+# Local development
+.vscode/
 .DS_Store
+Thumbs.db
+
+# Temporary files
+*.log
+# Experimental metadata enrichment files
+enrich_metadata.py
 data/raw/
-*.db
+data/processed/wikidata_*.csv

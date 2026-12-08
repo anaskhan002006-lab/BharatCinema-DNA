@@ -1,6 +1,10 @@
 
-import streamlit as st
+import runpy
 import textwrap
+from pathlib import Path
+
+import streamlit as st
+
 
 # =========================================================
 # 1. PAGE CONFIGURATION
@@ -13,9 +17,12 @@ st.set_page_config(
     initial_sidebar_state="expanded"
 )
 
+ROOT = Path(__file__).resolve().parent
+PAGES_DIR = ROOT / "pages"
+
 
 # =========================================================
-# 2. HTML RENDERER - IMPORTANT FIX
+# 2. HTML RENDERER
 # =========================================================
 
 def render_html(content):
@@ -120,7 +127,6 @@ render_html("""
     justify-content: center;
     border-radius: 22px;
     overflow: hidden;
-
     background:
         linear-gradient(
             90deg,
@@ -129,7 +135,6 @@ render_html("""
             rgba(8, 10, 16, 0.35) 100%
         ),
         linear-gradient(135deg, #302116, #151B2A);
-
     border: 1px solid #5A4931;
     box-shadow: 0 20px 65px rgba(0,0,0,0.3);
 }
@@ -312,9 +317,10 @@ render_html("""
     line-height: 1.8;
 }
 
-/* STREAMLIT CONTROLS */
+/* CONTROLS */
 
-.stButton > button {
+.stButton > button,
+.stDownloadButton > button {
     background: var(--gold);
     color: #15120D !important;
     border: none;
@@ -322,14 +328,17 @@ render_html("""
     font-weight: 700;
 }
 
-.stButton > button:hover {
+.stButton > button:hover,
+.stDownloadButton > button:hover {
     background: var(--gold-light);
     color: #15120D !important;
     border: none;
 }
 
 .stSelectbox label,
-.stTextInput label {
+.stTextInput label,
+.stMultiSelect label,
+.stSlider label {
     color: #D9DCE4 !important;
 }
 
@@ -387,7 +396,149 @@ footer {
 
 
 # =========================================================
-# 4. SIDEBAR NAVIGATION
+# 4. REUSABLE COMPONENTS
+# =========================================================
+
+def section_title(title, description):
+    render_html(f"""
+    <div class="section-heading">{title}</div>
+    <div class="section-description">{description}</div>
+    """)
+
+
+def metric_card(label, value, note):
+    render_html(f"""
+    <div class="metric-card">
+        <div class="metric-label">{label}</div>
+        <div class="metric-value">{value}</div>
+        <div class="metric-note">{note}</div>
+    </div>
+    """)
+
+
+def feature_card(icon, title, description):
+    render_html(f"""
+    <div class="feature-card">
+        <div class="feature-icon">{icon}</div>
+        <div class="feature-title">{title}</div>
+        <div class="feature-description">{description}</div>
+    </div>
+    """)
+
+
+# =========================================================
+# 5. MODULE CONFIGURATION
+# =========================================================
+
+modules = {
+    "Cinema DNA Explorer": {
+        "icon": "🎞️",
+        "title": "Cinema DNA Explorer",
+        "description": "Explore Indian cinema history, genre evolution and storytelling patterns.",
+        "features": [
+            "Film discovery and exploration",
+            "Genre evolution analysis",
+            "Historical cinema comparisons",
+            "Storytelling pattern discovery"
+        ],
+        "file": "cinema_evolution.py"
+    },
+
+    "Cinema Trends": {
+        "icon": "📊",
+        "title": "Cinema Trends Intelligence",
+        "description": "Understand how Indian cinema changes across decades.",
+        "features": [
+            "Decade-wise genre trends",
+            "Film release analysis",
+            "Cinema trend discovery",
+            "Historical comparisons"
+        ],
+        "file": "cinema_trends.py"
+    },
+
+    "Director Analyzer": {
+        "icon": "🎥",
+        "title": "Director Signature Analyzer",
+        "description": "Explore creative patterns and filmmaking styles of Indian directors.",
+        "features": [
+            "Director filmography analysis",
+            "Genre preference discovery",
+            "Director comparisons",
+            "Creative pattern exploration"
+        ],
+        "file": "director_analyzer.py"
+    },
+
+    "Regional Cinema": {
+        "icon": "🌏",
+        "title": "Regional Cinema Intelligence",
+        "description": "Discover the diversity of India's regional film industries.",
+        "features": [
+            "Regional movie exploration",
+            "Regional cinema comparisons",
+            "Genre analysis",
+            "Cinema evolution"
+        ],
+        "file": "regional_cinema.py"
+    },
+
+    "Character Intelligence": {
+        "icon": "🧠",
+        "title": "Character Intelligence",
+        "description": "Explore actor filmographies, appearances and collaboration patterns.",
+        "features": [
+            "Actor filmography analysis",
+            "Actor collaboration networks",
+            "Film appearance exploration",
+            "Cast relationship analysis"
+        ],
+        "file": "character_intelligence.py"
+    },
+
+    "Knowledge Graph": {
+        "icon": "🔗",
+        "title": "Cinema Knowledge Graph",
+        "description": "Explore relationships connecting Indian movies, actors, directors and genres.",
+        "features": [
+            "Actor and director connections",
+            "Movie relationship mapping",
+            "Collaboration networks",
+            "Interactive graph exploration"
+        ],
+        "file": "knowledge_graph.py"
+    },
+
+    "Movie Recommendation Engine": {
+        "icon": "🎬",
+        "title": "Movie Recommendation Engine",
+        "description": "Discover movies similar to your favourites using machine learning.",
+        "features": [
+            "Content-based recommendations",
+            "Movie similarity analysis",
+            "Genre and cast matching",
+            "Personalized movie discovery"
+        ],
+        "file": "movie_recommendation.py"
+    },
+
+    "Ask BharatCinema": {
+        "icon": "🤖",
+        "title": "Ask BharatCinema",
+        "description": "Chat with an AI cinema assistant and explore insights from the Indian movie dataset.",
+        "features": [
+            "Natural-language cinema questions",
+            "AI-powered dataset exploration",
+            "Movie, actor and director insights",
+            "Conversational cinema research"
+        ],
+        "file": "ask_bharatcinema.py"
+    }
+}
+
+
+# =========================================================
+# 6. SIDEBAR NAVIGATION
 # =========================================================
 
 with st.sidebar:
@@ -404,18 +555,23 @@ with st.sidebar:
     </div>
     """)
 
+    navigation_options = [
+        "Home",
+        "Cinema DNA Explorer",
+        "Cinema Trends",
+        "Director Analyzer",
+        "Regional Cinema",
+        "Character Intelligence",
+        "Knowledge Graph",
+        "Movie Recommendation Engine",
+        "Ask BharatCinema"
+    ]
+
     page = st.radio(
         "Navigation",
-        [
-            "Home",
-            "Cinema DNA Explorer",
-            "Character Intelligence",
-            "Regional Cinema",
-            "Director Analyzer",
-            "Cinema Trends",
-            "Knowledge Graph"
-        ],
-        label_visibility="collapsed"
+        navigation_options,
+        label_visibility="collapsed",
+        key="bharatcinema_navigation"
     )
 
     st.divider()
@@ -442,7 +598,7 @@ with st.sidebar:
         <div style="
             color:#747D8D;
             font-size:10px;">
-            VERSION 2.0.0
+            VERSION 3.0.0
         </div>
 
     </div>
@@ -450,51 +606,7 @@ with st.sidebar:
 
 
 # =========================================================
-# 5. REUSABLE COMPONENTS
-# =========================================================
-
-def section_title(title, description):
-
-    render_html(f"""
-    <div class="section-heading">{title}</div>
-    <div class="section-description">{description}</div>
-    """)
-
-
-def metric_card(label, value, note):
-
-    render_html(f"""
-    <div class="metric-card">
-
-        <div class="metric-label">{label}</div>
-
-        <div class="metric-value">{value}</div>
-
-        <div class="metric-note">{note}</div>
-
-    </div>
-    """)
-
-
-def feature_card(icon, title, description):
-
-    render_html(f"""
-    <div class="feature-card">
-
-        <div class="feature-icon">{icon}</div>
-
-        <div class="feature-title">{title}</div>
-
-        <div class="feature-description">
-            {description}
-        </div>
-
-    </div>
-    """)
-
-
-# =========================================================
-# 6. HOMEPAGE
+# 7. HOMEPAGE
 # =========================================================
 
 if page == "Home":
@@ -513,7 +625,7 @@ if page == "Home":
 
         <div class="hero-description">
             Explore the evolution of storytelling,
-            understand fictional characters and uncover
+            understand cinematic relationships and uncover
             hidden patterns across India's diverse film
             industries through artificial intelligence.
         </div>
@@ -538,7 +650,7 @@ if page == "Home":
         metric_card(
             "RESEARCH FOCUS",
             "Indian Cinema",
-            "Bollywood and regional industries"
+            "Bollywood and regional cinema"
         )
 
     with col2:
@@ -551,7 +663,7 @@ if page == "Home":
     with col3:
         metric_card(
             "INTELLIGENCE MODULES",
-            "6 Modules",
+            "8 Modules",
             "Explore cinematic intelligence"
         )
 
@@ -559,6 +671,8 @@ if page == "Home":
         "Explore the Platform",
         "Discover the different dimensions of Indian cinema."
     )
+
+    # ROW 1
 
     row1 = st.columns(3, gap="medium")
 
@@ -571,32 +685,34 @@ if page == "Home":
 
     with row1[1]:
         feature_card(
-            "🧠",
-            "Character Intelligence",
-            "Explore fictional character personalities, behaviours and relationships."
+            "📊",
+            "Cinema Trends",
+            "Study changing genres, themes and cinematic trends."
         )
 
     with row1[2]:
-        feature_card(
-            "🌏",
-            "Regional Cinema",
-            "Discover the diversity and evolution of India's regional film industries."
-        )
-
-    row2 = st.columns(3, gap="medium")
-
-    with row2[0]:
         feature_card(
             "🎥",
             "Director Analyzer",
             "Investigate creative patterns and filmmaking styles."
         )
 
+    # ROW 2
+
+    row2 = st.columns(3, gap="medium")
+
+    with row2[0]:
+        feature_card(
+            "🌏",
+            "Regional Cinema",
+            "Discover the diversity of India's regional film industries."
+        )
+
     with row2[1]:
         feature_card(
-            "📊",
-            "Cinema Trends",
-            "Study changing genres, themes and cinematic trends."
+            "🧠",
+            "Character Intelligence",
+            "Explore actor filmographies and collaboration patterns."
         )
 
     with row2[2]:
@@ -604,6 +720,31 @@ if page == "Home":
             "🔗",
             "Knowledge Graph",
             "Uncover relationships between films, actors and directors."
+        )
+
+    # ROW 3
+
+    row3 = st.columns(3, gap="medium")
+
+    with row3[0]:
+        feature_card(
+            "🎬",
+            "Movie Recommendation Engine",
+            "Discover similar movies through machine learning."
+        )
+
+    with row3[1]:
+        feature_card(
+            "🤖",
+            "Ask BharatCinema",
+            "Explore Indian cinema through an AI-powered conversational assistant."
+        )
+
+    with row3[2]:
+        feature_card(
+            "✦",
+            "Cinema Research Lab",
+            "Bring data science and cinema research together."
         )
 
     render_html("""
@@ -618,13 +759,13 @@ if page == "Home":
         </div>
 
         <div class="spotlight-text">
-            Every film captures an era, every character
-            represents a perspective, and every story
-            carries patterns waiting to be discovered.
+            Every film captures an era, every actor
+            contributes to a cinematic journey, and every
+            story carries patterns waiting to be discovered.
 
             BharatCinema DNA brings these dimensions
-            together through data science and artificial
-            intelligence.
+            together through data science, machine learning
+            and artificial intelligence.
         </div>
 
     </div>
@@ -632,138 +773,39 @@ if page == "Home":
 
 
 # =========================================================
-# 7. MODULE PAGES
+# 8. MODULE ROUTING
 # =========================================================
 
 else:
 
-    modules = {
-
-        "Cinema DNA Explorer": {
-            "icon": "🎞️",
-            "title": "Cinema DNA Explorer",
-            "description": "Explore Indian cinema history, genre evolution and storytelling patterns.",
-            "features": [
-                "Film discovery by decade and language",
-                "Genre evolution analysis",
-                "Historical cinema comparisons",
-                "Storytelling theme discovery"
-            ]
-        },
-
-        "Character Intelligence": {
-            "icon": "🧠",
-            "title": "Character Intelligence",
-            "description": "Investigate fictional characters, personality traits and relationships.",
-            "features": [
-                "Character identification",
-                "Dialogue-based personality analysis",
-                "Character relationship mapping",
-                "Character evolution analysis"
-            ]
-        },
-
-        "Regional Cinema": {
-            "icon": "🌏",
-            "title": "Regional Cinema Intelligence",
-            "description": "Discover the diversity of India's regional film industries.",
-            "features": [
-                "Hindi, Marathi, Tamil, Telugu and Malayalam cinema",
-                "Language-wise industry comparisons",
-                "Regional genre analysis",
-                "Regional film exploration"
-            ]
-        },
-
-        "Director Analyzer": {
-            "icon": "🎥",
-            "title": "Director Signature Analyzer",
-            "description": "Explore creative patterns and storytelling styles of Indian filmmakers.",
-            "features": [
-                "Director filmography analysis",
-                "Genre preference discovery",
-                "Storytelling style analysis",
-                "Director similarity analysis"
-            ]
-        },
-
-        "Cinema Trends": {
-            "icon": "📊",
-            "title": "Cinema Trends Intelligence",
-            "description": "Understand how Indian cinema changes across decades.",
-            "features": [
-                "Decade-wise genre trends",
-                "Film release analysis",
-                "Theme evolution",
-                "Machine learning-based trend discovery"
-            ]
-        },
-
-        "Knowledge Graph": {
-            "icon": "🔗",
-            "title": "Cinema Knowledge Graph",
-            "description": "Explore relationships connecting Indian cinema.",
-            "features": [
-                "Actor and director connections",
-                "Film and character relationships",
-                "Collaboration networks",
-                "Interactive graph exploration"
-            ]
-        }
-    }
-
     module = modules[page]
+    page_file = module["file"]
 
-    render_html(f"""
-    <div class="module-hero">
+    target = PAGES_DIR / page_file
 
-        <div class="module-icon">
-            {module["icon"]}
-        </div>
+    if target.exists():
 
-        <div class="module-title">
-            {module["title"]}
-        </div>
+        try:
+            runpy.run_path(str(target))
 
-        <div class="module-description">
-            {module["description"]}
-        </div>
+        except Exception as error:
+            st.error(f"Unable to load {page}.")
+            st.exception(error)
 
-    </div>
-    """)
+    else:
 
-    section_title(
-        "Module Capabilities",
-        "Explore the capabilities planned for this intelligence module."
-    )
+        st.error(
+            f"Module file not found: {target}"
+        )
 
-    for i in range(0, len(module["features"]), 2):
-
-        columns = st.columns(2, gap="medium")
-
-        for j, column in enumerate(columns):
-
-            index = i + j
-
-            if index < len(module["features"]):
-
-                with column:
-
-                    feature_card(
-                        "✦",
-                        f"Capability {index + 1}",
-                        module["features"][index]
-                    )
-
-    st.info(
-        "This module is under development. "
-        "Real Indian cinema data and AI-powered functionality "
-        "will be integrated in upcoming development stages."
-    )
+        st.info(
+            "Check that the Python file exists inside your pages folder "
+            "and that its filename matches the module configuration."
+        )
 
 
 # =========================================================
-# 8. FOOTER
+# 9. FOOTER
 # =========================================================
 
 render_html("""
