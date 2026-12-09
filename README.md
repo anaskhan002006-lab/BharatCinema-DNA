@@ -1,50 +1,75 @@
 # 🎬 BharatCinema DNA
-### An Indian Cinema Intelligence Platform | Python • Streamlit • Data Science • AI
 
-**BharatCinema DNA** is an interactive Indian cinema intelligence platform that explores the Indian film ecosystem through data analytics, machine learning, network analysis, and generative AI.
+### An Indian Cinema Intelligence Platform | Python • Streamlit • Machine Learning • Data Analytics • Generative AI
 
-Built with Python and Streamlit, the platform brings together cinema exploration, director analytics, regional cinema insights, movie recommendations, knowledge graphs, and an AI-powered cinema assistant in one application.
+BharatCinema DNA is an interactive Indian Cinema Intelligence Platform designed to explore the Indian film ecosystem through data analytics, machine learning, network analysis, and generative AI.
+
+Built using Python and Streamlit, the platform brings together eight interactive modules covering cinema exploration, industry trends, director analytics, regional cinema, actor intelligence, movie recommendations, knowledge graphs, and AI-powered question answering.
 
 ---
 
 ## ✨ Key Features
 
-The platform currently includes eight modules:
+BharatCinema DNA currently includes **8 integrated modules**:
 
 ### 1. 🎞️ Cinema DNA Explorer
-Explore Indian cinema data and discover patterns across films, genres, directors, actors, and decades.
+Explore Indian cinema records and discover patterns across movies, genres, directors, actors, and decades.
 
 ### 2. 📈 Cinema Trends
-Analyze cinema trends across different decades using interactive data visualizations.
+Analyze cinema trends across different decades through interactive charts and visualizations.
 
 ### 3. 🎬 Director Analyzer
-Explore directors, their filmographies, associated genres, and patterns in their filmmaking records.
+Explore directors, their filmographies, associated genres, and filmmaking patterns.
 
 ### 4. 🌏 Regional Cinema
-Explore the diversity of Indian cinema through available regional and film-industry metadata.
+Explore Indian cinema through available regional and film-industry metadata.
 
 ### 5. 🎭 Character Intelligence
-Explore actor filmographies, collaborations, and related cinema information. This module uses actor and film metadata rather than character-level dialogue or personality data.
+Analyze actor filmographies, collaborations, and related movie information using available actor and film metadata.
+
+*Note: This module does not perform fictional character-level analysis because verified character names and dialogue data are not available in the current dataset.*
 
 ### 6. 🕸️ Cinema Knowledge Graph
-Visualize relationships between movies, actors, directors, and genres using graph-based network analysis.
+Visualize relationships between movies, actors, directors, and genres through graph-based network analysis.
 
 ### 7. 🤖 Movie Recommendation Engine
 Discover similar movies using content-based filtering, TF-IDF vectorization, and cosine similarity.
 
 ### 8. 💬 Ask BharatCinema
-Interact with an AI-powered Indian cinema assistant using Google's Gemini API. Ask questions and explore relevant information from the available movie dataset.
+Interact with an AI-powered Indian cinema assistant using Google's Gemini API. Ask cinema-related questions and explore information grounded in the available movie dataset.
 
 ---
 
 ## 🖥️ Interface & Design
 
-- Premium dark-themed interface.
+- Premium dark-themed user interface.
 - Gold-accented visual design.
 - Interactive navigation and dashboards.
 - Data-driven charts and visualizations.
 - Movie exploration and recommendation interfaces.
-- AI-powered conversational experience.
+- Conversational AI assistant.
+- Organized multi-module application structure.
+
+---
+
+## 📸 Application Screenshots
+
+### Main Dashboard
+![BharatCinema Dashboard](screenshot/Dashboard.png)
+
+### Cinema Filters
+![Cinema Filters](screenshot/Cinema%20filters.png)
+
+### Data Explorer
+![Data Explorer](screenshot/Data%20Explorer.png)
+
+### Director Intelligence
+![Director Intelligence](screenshot/Director%20Intelligence.png)
+
+### Genre Intelligence
+![Genre Intelligence](screenshot/Genre%20Intelligence.png)
+
+---
 
 ## 🛠️ Technology Stack
 
@@ -54,7 +79,7 @@ Interact with an AI-powered Indian cinema assistant using Google's Gemini API. A
 | Streamlit | Interactive web application |
 | Pandas | Data processing and analysis |
 | NumPy | Numerical computing |
-| Plotly | Interactive visualizations |
+| Plotly | Interactive data visualizations |
 | Scikit-learn | TF-IDF and similarity calculations |
 | NetworkX | Knowledge graph construction |
 | SQLite | Database storage |
@@ -66,22 +91,29 @@ Interact with an AI-powered Indian cinema assistant using Google's Gemini API. A
 
 ## 📊 Dataset
 
-The project uses a cleaned Indian movies dataset containing approximately **15,497 movie records** and 12 columns.
+The platform uses a cleaned Indian movies dataset containing approximately **15,497 movie records and 12 columns**.
 
-Available fields include:
+### Available Features
 
-- Movie name
-- Release year
+- Movie Name
+- Release Year
 - Duration
 - Genre
 - Rating
 - Votes
 - Director
-- Lead actors
+- Actor 1
+- Actor 2
+- Actor 3
 - Decade
-- Primary genre
+- Primary Genre
 
-**Data considerations:** Some fields contain missing values. Analytics and recommendations depend on the information available in the dataset. The dataset does not provide verified character names, dialogue transcripts, or complete regional-language metadata.
+### Dataset Considerations
+
+- Some columns contain missing values.
+- Analytics depend on the availability and quality of the underlying records.
+- Character names, dialogue transcripts, and complete regional-language metadata are not available in the base dataset.
+- Regional and actor insights should be interpreted within the limits of the available metadata.
 
 ---
 
@@ -114,6 +146,11 @@ BharatCinema-DNA/
 │       └── indian_movies_cleaned.csv
 │
 ├── screenshot/
+│   ├── Dashboard.png
+│   ├── Cinema filters.png
+│   ├── Data Explorer.png
+│   ├── Director Intelligence.png
+│   └── Genre Intelligence.png
 │
 ├── utils/
 │
@@ -128,6 +165,8 @@ BharatCinema-DNA/
 ---
 
 ## 🚀 Installation & Setup
+
+Follow these steps to run BharatCinema DNA locally.
 
 ### 1. Clone the repository
 
@@ -167,7 +206,7 @@ venv\Scripts\activate.bat
 pip install -r requirements.txt
 ```
 
-Install the Gemini SDK if it is not already included:
+Install the Gemini SDK:
 
 ```bash
 pip install google-genai
@@ -175,7 +214,11 @@ pip install google-genai
 
 ### 6. Configure the Gemini API key
 
-Create a file named `.streamlit/secrets.toml`:
+Create a file named:
+
+`.streamlit/secrets.toml`
+
+Add your Gemini API key:
 
 ```toml
 GEMINI_API_KEY = "YOUR_GEMINI_API_KEY"
@@ -183,7 +226,7 @@ GEMINI_API_KEY = "YOUR_GEMINI_API_KEY"
 
 Replace the placeholder with your own API key.
 
-**Security:** Never upload your API key or `secrets.toml` to GitHub.
+**Security:** Never upload `secrets.toml`, API keys, or other private credentials to GitHub.
 
 ### 7. Run the application
 
@@ -191,49 +234,41 @@ Replace the placeholder with your own API key.
 streamlit run app.py
 ```
 
-The application will open in your default browser.
+The application will start locally and open in your default browser.
 
 ---
 
-## 📸 Application Screenshots
+## 🧠 Core Concepts Used
 
-The repository includes interface screenshots in the `screenshot/` directory.
-
-### Dashboard
-
-![BharatCinema Dashboard](screenshot/Dashboard.png)
-
-### Cinema Filters
-
-![Cinema Filters](screenshot/Cinema%20filters.png)
-
-### Data Explorer
-
-![Data Explorer](screenshot/Data%20Explorer.png)
-
-### Director Intelligence
-
-![Director Intelligence](screenshot/Director%20intelligence.png)
-
-### Genre Intelligence
-
-![Genre Intelligence](screenshot/Genre%20Intelligence.png)
+| Concept | Application |
+|---|---|
+| Data Cleaning | Preparing movie records for analysis |
+| Exploratory Data Analysis | Discovering cinema patterns |
+| Data Visualization | Presenting interactive insights |
+| Content-Based Filtering | Finding similar movies |
+| TF-IDF Vectorization | Representing movie metadata |
+| Cosine Similarity | Calculating movie similarity |
+| Network Analysis | Exploring cinema relationships |
+| Generative AI | Conversational cinema question answering |
 
 ---
 
 ## 🔮 Future Improvements
 
-- Expanded and verified Indian cinema datasets.
-- More advanced regional cinema analytics.
-- Improved recommendation techniques.
-- Enhanced AI-powered cinema question answering.
-- Additional data visualizations and discovery features.
+- Expand the dataset with more verified Indian cinema records.
+- Improve regional cinema metadata and analytics.
+- Enhance movie recommendation techniques.
+- Improve AI-powered cinema question answering.
+- Introduce additional data visualizations and discovery tools.
+- Expand the platform with richer cinema intelligence features.
 
 ---
 
 ## 🎯 Project Objective
 
-The objective of BharatCinema DNA is to make Indian cinema more discoverable and measurable by combining data science, machine learning, network analysis, and generative AI.
+The objective of BharatCinema DNA is to make Indian cinema more discoverable and measurable by combining data science, machine learning, network analysis, and generative AI into a unified interactive platform.
+
+The project demonstrates how data-driven technologies can be applied to explore the diversity, evolution, and relationships within the Indian film ecosystem.
 
 ---
 
@@ -242,12 +277,13 @@ The objective of BharatCinema DNA is to make Indian cinema more discoverable and
 **Anas Khan**  
 Artificial Intelligence & Data Science Student
 
-GitHub: [@anaskhan002006-lab](https://github.com/anaskhan002006-lab)
-
-Project Repository: [BharatCinema-DNA](https://github.com/anaskhan002006-lab/BharatCinema-DNA)
+- GitHub: [@anaskhan002006-lab](https://github.com/anaskhan002006-lab)
+- Project Repository: [BharatCinema-DNA](https://github.com/anaskhan002006-lab/BharatCinema-DNA)
 
 ---
 
 ## 📜 License
 
 This project is developed for educational, learning, and portfolio purposes.
+
+No separate open-source license has currently been specified. Please contact the repository owner for permission before redistributing or reusing the project.
